@@ -1,0 +1,147 @@
+analyze_survey_task:
+  description: >
+    Analyze the following employee survey data and responses:
+    
+    **Survey Overview:**
+    - Total Responses: {{total_responses}}
+    - Analysis Date: {{analysis_date}}
+    - Survey Columns: {{survey_columns}}
+    
+    **Raw Survey Data:**
+    {{survey_data}}
+    
+    **Text Feedback from Employees:**
+    {{text_feedback}}
+    
+    **Rating Metrics Summary:**
+    {{rating_metrics}}
+    
+    **Data Summary:**
+    {{data_summary}}
+    
+    Based on this ACTUAL survey data, identify:
+    - Overall sentiment (positive, negative, neutral) from the responses
+    - Key recurring themes in the feedback and ratings
+    - Department or role-based patterns if available
+    - Any major outliers or critical concerns
+    - Satisfaction levels across different survey dimensions
+    
+    DO NOT use example or placeholder data. Analyze only the provided survey responses.
+  expected_output: >
+    A structured analysis report containing:
+    - Overall sentiment score and distribution
+    - Top 5 recurring themes with supporting data from actual responses
+    - Key statistics from the rating columns
+    - Notable patterns or correlations in the data
+    - Critical issues that need immediate attention
+    - Sample quotes from actual employee feedback
+  agent: pulse_survey_analyzer
+
+generate_engagement_insights_task:
+  description: >
+    Based on the survey analysis from the previous task, generate engagement insights using the actual survey data:
+    
+    **Available Data:**
+    - Survey responses: {{total_responses}} employees
+    - Rating metrics: {{rating_metrics}}
+    - Employee feedback: {{text_feedback}}
+    
+    Analyze the REAL data to determine:
+    - Current employee morale levels based on actual ratings and feedback
+    - Primary motivation drivers mentioned by employees
+    - Major challenges or pain points identified in responses
+    - Engagement trends across different survey dimensions
+    - Risk areas that could lead to turnover
+    
+    Use only the actual survey data provided, not hypothetical examples.
+  expected_output: >
+    Data-driven engagement insights including:
+    - Quantified morale assessment with supporting metrics
+    - Top motivation factors based on employee responses
+    - Primary concern areas with frequency analysis
+    - Engagement risk assessment
+    - Specific quotes and examples from the actual survey data
+    - Comparison across departments/roles if data is available
+  agent: engagement_insights_agent
+
+recommend_solutions_task:
+  description: >
+    Based on the actual survey analysis and engagement insights, recommend specific solutions:
+    
+    **Context from Analysis:**
+    Use the findings from the previous tasks that analyzed the real survey data with {{total_responses}} responses.
+    
+    **Key Issues Identified:**
+    Reference the actual problems and themes found in the employee feedback and ratings.
+    
+    Provide targeted recommendations that directly address:
+    - The specific issues raised by employees in their feedback
+    - Low-scoring areas identified in the rating metrics
+    - Department-specific concerns if patterns were found
+    - Root causes identified in the sentiment analysis
+    
+    Prioritize solutions based on:
+    - Impact on the most frequently mentioned issues
+    - Feasibility of implementation
+    - Number of employees affected
+  expected_output: >
+    Actionable recommendations report with:
+    - Priority-ranked list of solutions addressing actual survey findings
+    - Specific initiatives tied to identified problems
+    - Implementation timeline and resource requirements
+    - Expected impact on the issues found in the survey
+    - Success metrics for each recommendation
+    - Department-specific solutions if patterns were identified
+  agent: suggestion_recommender
+
+generate_engagement_report_task:
+  description: >
+    Create a comprehensive HR Engagement Report using the actual survey analysis:
+    
+    **Source Data:**
+    - Survey responses from {{total_responses}} employees
+    - Analysis date: {{analysis_date}}
+    - Actual findings from survey data analysis
+    - Real engagement insights and recommendations
+    
+    Compile all previous task outputs into a professional report that:
+    - Uses actual survey statistics and findings
+    - References real employee quotes and feedback
+    - Provides data-driven insights and recommendations
+    - Avoids placeholder or example content
+    
+    The report should reflect the genuine state of employee engagement based on the uploaded survey data.
+  expected_output: >
+    A comprehensive Markdown report with:
+    
+    # Employee Engagement Analysis Report - {{analysis_date}}
+    
+    ## Executive Summary
+    [Key findings from the actual survey data]
+    
+    ## Survey Overview
+    - Total Responses: {{total_responses}}
+    - Response Rate: [Calculate if possible]
+    - Survey Period: [If available in data]
+    
+    ## Key Findings
+    [Actual sentiment analysis, themes, and patterns from the survey]
+    
+    ## Engagement Metrics
+    [Real statistics from rating columns and responses]
+    
+    ## Employee Feedback Analysis
+    [Actual quotes and themes from text responses]
+    
+    ## Departmental Insights
+    [If department data is available]
+    
+    ## Recommendations
+    [Specific actions based on actual survey findings]
+    
+    ## Next Steps
+    [Practical implementation plan]
+    
+    ## Appendix
+    [Supporting data and methodology]
+  agent: hr_report_agent
